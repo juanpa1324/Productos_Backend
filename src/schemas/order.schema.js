@@ -7,9 +7,9 @@ const name = z.string().trim().min(2).max(50);
 const shippingAddress = z.object({
     name: name.regex(/^[\p{L}\p{M} ]+$/u),
     address: z.string().trim().min(10).max(200).regex(/^[\p{L}\p{M}\p{N} .,#-]+$/u),
-    phone: z.string().trim().regex(/^\+?[\d ()-]+$/)
-        .transform((phone) => phone.replace(/\s+/g, ""))
-        .refine((phone) => /^\d{10,15}$/.test(phone.replace(/\D/g, "")), "Teléfono inválido"),
+    phone: z.string().trim().min(7, "El teléfono es demasiado corto.").max(20, "El teléfono supera 20 caracteres.")
+    .regex(/^\+?[\d ()-]+$/, "Formato de teléfono inválido.")
+    .refine((phone) => phone.replace(/\D/g, "").length >= 7, "Ingresa al menos 7 dígitos."),
 });
 
 const payment = z.discriminatedUnion("paymentMethod", [

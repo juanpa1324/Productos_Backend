@@ -19,12 +19,6 @@ dotenv.config();
 const app = express();
 if (process.env.RENDER === "true") app.set("trust proxy", 1);
 
-app.get("/", (_req, res) => res.json({ service: "Productos API" }));
-app.get("/health", (_req, res) => {
-  const ready = mongoose.connection.readyState === 1;
-  res.status(ready ? 200 : 503).json({ status: ready ? "ok" : "unavailable" });
-});
-
 app.use(helmet({ //Protege las aplicaciones web de ataques como XSS
   strictTransportSecurity: {
     maxAge: 31536000, //Le indica al navegador que durante el proximo año solo permita conexiones del dominio por https
@@ -48,6 +42,12 @@ app.use(helmet({ //Protege las aplicaciones web de ataques como XSS
 app.use((req, res, next) => {
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   next();
+});
+
+app.get("/", (_req, res) => res.json({ service: "Productos API" }));
+app.get("/health", (_req, res) => {
+  const ready = mongoose.connection.readyState === 1;
+  res.status(ready ? 200 : 503).json({ status: ready ? "ok" : "unavailable" });
 });
 
 app.use(morgan('dev')); //Imprime a consola las peticiones a Request

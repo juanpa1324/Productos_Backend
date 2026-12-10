@@ -13,7 +13,8 @@ const itemSchema = new Schema({
 const addressSchema = new Schema({
     name: { type: String, required: true },
     address: { type: String, required: true },
-    phone: { type: String, required: true },
+    phone: { type: String, required: true, trim: true, minlength: 7, maxlength: 20,
+        match: /^\+?[\d ()-]+$/, validate: (value) => value.replace(/\D/g, "").length >= 7 },
 }, { _id: false });
 
 const paymentSchema = new Schema({
